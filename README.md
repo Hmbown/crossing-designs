@@ -1,12 +1,26 @@
-# Minimum cancellation for the eight-symbol switch
+# How much cancellation does an eight-symbol switch need?
 
-[Four-page paper](crossing-designs.pdf) · [LaTeX](crossing-designs.tex) · [Lean proof](Crossing.lean) · [Exact calculations](check.py)
+[Read the four-page paper](crossing-designs.pdf) · [LaTeX](crossing-designs.tex) · [Lean proof](Crossing.lean) · [Exact calculations](check.py)
 
-**Dynamicism Research · AI-generated research note · December 13, 2026 · No human peer review**
+*Minimum cancellation for the eight-symbol switch* · AI-generated research note · December 13, 2026 · No human peer review
 
-Suppose you have to build a 64-by-64 identity matrix from 16 signed terms. Each term is a rank-one matrix or a rank-one matrix with its second pair of indices transposed. Positive and negative entries can cancel. How much cancellation is unavoidable away from the diagonal?
+Take two pairs of digits, each digit between 0 and 7. The switch should return **1** when the pairs match and **0** otherwise. For example, $(2,5)$ matches $(2,5)$ but fails against $(2,6)$. There are 64 possible pairs, so the whole rule fits in a 64-by-64 identity matrix.
 
-**Exactly 96 units.** The classical eight-square construction cancels 224 with the same number of terms. Splitting each of eight groups of matching entries into two sets of four achieves the lower bound.
+The challenge is to build that table by adding just **16 pieces**, each subject to one of two ways of pairing the digits. The pieces can contain negative numbers. Where the answer should be zero, one piece might contribute $+3$ and another $-3$. That costs three units of *cancellation*. How little cancellation can an exact construction get away with?
+
+**The minimum is 96.** An earlier construction uses 224. Both give exactly the same answer on all 4,096 inputs.
+
+## Where this question came from
+
+[Anthropic’s 3-SAT paper, Section 2.4, equation (12)](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/eth/paper.pdf) uses the classical eight-square identity to rewrite a small piece of a larger computation. After normalization that identity implements this very switch in 16 terms. We isolated the switch and asked whether so much cancellation is necessary **at the same term count**.
+
+[Rossman and Zhu’s work on partial-transpose rank](https://arxiv.org/abs/2512.01227) puts the two allowed pairings in context. Rank asks how few terms suffice. Here we hold the number fixed and minimize the positive mass that has to disappear off the diagonal. The result concerns this one algebraic identity. It gives no improvement to the running time of a SAT algorithm.
+
+## How the construction saves cancellation
+
+Each new piece covers four matching entries. Multiplying its factors also produces twelve unwanted entries, one for each ordered pair of distinct matches in that group. We arrange the groups so each unwanted entry has an opposite sign in another piece. That is the crossing rule. Half of the $16\times 12=192$ unwanted contributions are positive, giving 96 units canceled.
+
+The harder direction is proving that even arbitrary real coefficients cannot do better. [Page 2](crossing-designs.pdf#page=2) assigns each of the 64 matches to one of the 16 pieces at random. Even a perfectly balanced assignment puts four matches together in each piece. That makes six unordered pairs per piece, or 96 in total. The proof shows that the expected number of such pairs is a lower bound on cancellation.
 
 | Construction | Terms | Nonzero entries per term | Positive mass canceled off the diagonal |
 |---|---:|---:|---:|
