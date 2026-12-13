@@ -1,0 +1,5 @@
+*.aux
+*.log
+*.out
+*.olean
+__pycache__/

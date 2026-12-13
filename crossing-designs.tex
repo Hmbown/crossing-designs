@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Minimum cancellation for the eight-symbol switch},pdfauthor={Dynamicism Research}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\begin{document}
+\noindent{\color{ink}\sffamily\bfseries DYNAMICISM RESEARCH}\hfill{\small December 13, 2026}
+\par\noindent\rule{\linewidth}{0.4pt}
+\begin{center}
+{\LARGE\bfseries Minimum cancellation for the eight-symbol switch}\\[7pt]
+{\small AI-generated research note $\cdot$ No human peer review}
+\end{center}
+\noindent\textbf{Abstract.}
+Consider the identity matrix on pairs of symbols, written as a sum of real rank-one matrices and partial transposes of real rank-one matrices. We measure how much positive mass has to cancel against negative mass off the diagonal. With eight symbols per coordinate and sixteen terms, the minimum is exactly $96$. The classical eight-square construction uses the same number of terms and cancels $224$. We give an integer construction attaining the minimum and characterize equality in a general lower bound when the number of terms divides the matrix size.
+
+\sect{1. Two ways to pair the indices}
+Fix positive integers $q,p$. Write $X_{ijab}=[i=j][a=b]$, where $i,j$ range over $q$ rows and $a,b$ over $p$ columns. The $N=qp$ matching cells are indexed by $s=(i,a)$ and correspond to $X_{iiaa}$. For each of $r\ge1$ terms we choose one of the following layouts, with arbitrary real arrays $u,v$ that can vary by term.
+\[
+\text{I}\quad Y_{ijab}=u_{ia}v_{jb}
+\qquad\qquad
+\text{II}\quad Y_{ijab}=u_{ib}v_{ja}.
+\]
+The second layout exchanges $a$ and $b$. Allowing a third layout grouping $(i,j)$ against $(a,b)$ would make $X$ itself a single term. The two-layout restriction is essential.
+
+For an exact sum $X=\sum_{t=1}^rY_t$ define its cancellation by
+\[
+ C=\frac12\sum_{t=1}^r\ \sum_{(i,a)\ne(j,b)} |(Y_t)_{ijab}|.
+\]
+Each off-diagonal entry sums to zero. Thus $C$ counts the positive mass canceled there, with no charge for diagonal cancellation. This is a fixed-width question related to partial-transpose rank \cite{rz}. It gives neither a running-time bound nor a minimum possible width.
+
+\begin{theorem}\label{thm:main}
+For $q=p=8$ and $r=16$, the minimum of $C$ is $96$. It is attained with entries in $\{0,1,-1\}$.
+\end{theorem}
+
+\noindent The lower bound will follow by assigning matching cells to terms. Equality constrains these assignments to be a partition, which suggests how to construct the terms explicitly.
+
+\newpage
+\sect{2. A lower bound for real coefficients}
+\begin{lemma}\label{lem:bound}
+For $N=kr+h$ with $0\le h<r$, every exact representation satisfies
+\[
+C\ge r\binom{k}{2}+hk.
+\]
+\end{lemma}
+\begin{proof}
+Write $d_{ts}=|u_sv_s|$ in term $t$'s own layout. For distinct matching cells $s,z$, the two off-diagonal entries corresponding to this pair contribute
+\[
+ |u_s v_z|+|u_z v_s|\ge 2\sqrt{d_{ts}d_{tz}}.
+\]
+Within each layout the unordered pairs account for all off-diagonal entries once. Exactness on the diagonal gives $\sum_j d_{js}\ge1$. Independently for each $s$, assign it to a term $t$ with probability $w_{ts}=d_{ts}/\sum_jd_{js}$. Since $w_{ts}\le\min(1,d_{ts})\le\sqrt{d_{ts}}$,
+\[
+ C\ge\sum_t\sum_{s<z}\sqrt{d_{ts}d_{tz}}
+ \ge\sum_t\sum_{s<z}w_{ts}w_{tz}
+ =\mathbb E\sum_t\binom{n_t}{2},
+\]
+where $n_t$ is the number assigned to term $t$. If two group sizes differ by at least two, moving one cell from the larger to the smaller reduces the pair count. Its minimum therefore occurs with $h$ groups of size $k+1$ and $r-h$ of size $k$.
+\end{proof}
+
+\noindent A \emph{crossing design} $D(q,p,k)$ partitions the $q$ by $p$ grid into groups of size $k$, with a layout for each group and a sign $u_{ia}\in\{-1,1\}$ for each cell. Every group meets each row and column at most once. If distinct cells $(i,a),(j,b)$ belong to one group, then $(i,b),(j,a)$ belong to a common group in the other layout, with
+\[
+ u_{ia}u_{jb}=-u_{ib}u_{ja}.
+\]
+
+\begin{lemma}\label{lem:equal}
+When $N=kr$ and $k\ge2$, the exact representations attaining the bound are precisely the crossing designs, using each group's sign vector extended by zeros as both factors of its term, up to reciprocal rescaling.
+\end{lemma}
+\begin{proof}
+Equality requires every positive-probability assignment to be balanced. If one cell had two possible choices, changing it alone would violate balance. Thus each cell has exactly one nonzero diagonal contribution, which must be $1$. Each term owns $k$ cells. Equality in the first inequality of the proof of Lemma~\ref{lem:bound} forces both factors to vanish elsewhere by pairing an unowned cell with an owned one. On owned cells $u_sv_s=1$ and $|u_sv_z|=|u_zv_s|$, so $|u_s|$ is constant there. Reciprocal rescaling yields identical unit signs.
+
+Two owned cells sharing a row or column cannot cancel since both layouts then use the same unordered pair. For distinct rows and columns only the other layout can cancel their product, using the opposite corners with opposite sign product. Conversely these rules give one unit per diagonal cell and cancel every off-diagonal contribution. Each group contributes $\binom{k}{2}$ to $C$.
+\end{proof}
+
+\newpage
+\sect{3. Splitting the eight tags}
+Identify the symbols with vectors in $\F^3$. For a cell $(i,a)$ set $t=i+a$ and let $\wt$ denote Hamming weight. Define
+\[
+ h(t)=\begin{cases}
+ t &\wt(t)\text{ odd},\\
+ t+(1,1,1)&\wt(t)\text{ even}.
+ \end{cases}
+\]
+The group of $(i,a)$ is $(t,h(t)\cdot i)$. Its layout is I for $\wt(t)\le1$ and II otherwise. Its sign is
+\[
+ u_{ia}=(-1)^{i^\mathsf T U a},\qquad
+ U=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}.
+\]
+Each tag gives a permutation $a=i+t$ of the rows onto the columns. Since $h(t)\ne0$, its two groups each have four cells. Four tags use each layout.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take distinct cells $(i,a),(j,b)$ of one group. Then $d=i+j=a+b\ne0$ satisfies $h(t)\cdot d=0$. The crossed cells $(i,b),(j,a)$ have tag $t'=t+d$. We show that the layout changes and $h(t')\cdot d=0$. Complementing all bits of $t$ preserves $h(t)$, complements $t'$ and exchanges the two layouts. It therefore suffices to treat $\wt(t)\le1$.
+
+If $t=0$, then $d$ has even weight, hence weight two. The new tag has weight two and $h(t')$ is supported on the remaining coordinate. If $t$ is a unit vector, then $d$ is supported on the other two coordinates. When $\wt(d)=1$, the new tag has weight two and $h(t')$ is again supported off $d$. When $\wt(d)=2$, the new tag is $(1,1,1)$, orthogonal to $d$. This proves the group and layout conditions.
+
+The sum modulo two of the four sign exponents is
+\[
+ (i+j)^\mathsf T U(a+b)=d^\mathsf T U d
+ =\wt(d)+\binom{\wt(d)}2\pmod 2.
+\]
+It is odd for both possible weights, so the two products cancel. Lemmas~\ref{lem:bound} and~\ref{lem:equal} give the optimum $16\binom42=96$.
+\end{proof}
+
+\noindent\textbf{Comparison.}
+Equation (12) of \cite{eight} uses one term per tag in each layout, after setting $(x,y,u,v)=(i,a,b,j)$ and dividing by two. Each factor has eight supported cells. Each resulting term contributes $(8^2-8)/4=14$ to $C$. The two constructions thus differ in support as well as signs.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Construction & Terms & Nonzeros per term & $C$\\
+\midrule
+Eight-square identity & 16 & 64 & 224\\
+Split tags & 16 & 16 & 96\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\sect{4. Which group sizes are possible?}
+\begin{theorem}
+Every $D(q,p,k)$ with $k\ge2$ satisfies
+\[
+ k^2(k-1)\le qp,\qquad 2k-2\le\min(q,p).
+\]
+For every integer $b\ge2$, a design $D(2b,p,b+1)$ exists if and only if $\binom{2b}{b}$ divides $p$.
+\end{theorem}
+\begin{proof}
+Crossing gives a bijection between same-group pairs in layout I and those in II. Each group has $\binom{k}{2}$ pairs, so each layout has $r/2$ groups.
+
+Fix a group $G$ with row set $R$, writing its cells as $(i,\pi(i))$. Every off-diagonal cell $(i,\pi(j))$ for distinct $i,j\in R$ belongs to the opposite layout. The group $H$ crossing the pair on rows $i,j$ meets no other row of $R$. Indeed, if it contained $(m,c)$ with $m\in R\setminus\{i,j\}$, crossing with $(i,\pi(j))$ would force $(m,\pi(j))$ into the layout of $G$, a contradiction. Thus different pairs of $G$ cross into different groups and $\binom{k}{2}\le r/2$. Also $k-2\le q-k$ and likewise for columns.
+
+When $q=2b$ and $k=b+1$, the row set of $H$ must be $R^c\cup\{i,j\}$. Crossing on fixed rows $i,j$ bijects layout-I groups with row set $R$ and layout-II groups with that new row set. Crossing again on rows $i,j'$ for any $j'\notin R$ shows that the number of layout-I groups on $R$ is unchanged by replacing $j$ with $j'$. Single exchanges connect all $k$-sets. Write $m$ for their common multiplicity. Then
+\[
+ \frac{bp}{b+1}=\frac r2=m\binom{2b}{b+1},
+ \qquad p=m\binom{2b}{b}.
+\]
+
+For sufficiency take columns indexed by $b$-subsets $A$ of the ordered rows. Assign $(i,A)$ to layout I with group $A\cup\{i\}$ if $i\notin A$, and to II with group $A\setminus\{i\}$ otherwise. Both group sizes are $b+1$. Use sign $(-1)^{|\{x\in A:x<i\}|}$. In a layout-I group $S$, the rows $i<j$ use columns $S\setminus\{i\}$ and $S\setminus\{j\}$. Swapping these columns gives a pair in the group $S\setminus\{i,j\}$, changing the sign on row $j$ only. This also describes every layout-II pair in reverse. Take $m$ disjoint copies of the columns.
+\end{proof}
+
+\noindent\textbf{Verification.} Lean checks the integer identities, the injection of pairs into opposite groups and the eight-symbol mass. The real lower bound, equality characterization and divisibility argument are written proofs. No priority claim is made.
+
+\begingroup\small
+\begin{thebibliography}{2}
+\bibitem{rz} B. Rossman and D. Zhu. \href{https://arxiv.org/abs/2512.01227}{Multiquadratic sum-of-squares lower bounds imply $\mathrm{VNC}^1\ne\mathrm{VNP}$}. arXiv:2512.01227.
+\bibitem{eight} Claude (Anthropic). \href{https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/eth/paper.pdf}{A $2^{o(n)}$ Time Algorithm for 3-SAT}, \S 2.4, equation (12).
+\end{thebibliography}
+\endgroup
+\end{document}
